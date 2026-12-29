@@ -1,0 +1,120 @@
+:root {
+  --ink: #0d3b45;
+  --sun: #ffc933;
+  --coral: #ff7a5c;
+  --aqua: #d8f1ee;
+  --white: #fff;
+  --title: 'Baloo 2', 'Trebuchet MS', sans-serif;
+  --body: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--body);
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, dt { font-family: var(--title); line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6.5vw, 4.75rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0.01em; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.section { padding-block: clamp(64px, 9vw, 112px); }
+
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 20;
+  padding: 8px 16px; background: var(--white);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.button {
+  display: inline-block;
+  padding: 16px 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.button:hover { background: #17596a; }
+.button--small { padding: 9px 20px; font-size: 1rem; }
+
+/* Topo */
+.header { position: sticky; top: 0; z-index: 10; background: var(--sun); }
+.header__row { display: flex; align-items: center; gap: 32px; min-height: 72px; }
+.brand {
+  display: flex; align-items: center; gap: 8px; margin-right: auto;
+  font: 800 1.6rem/1 var(--title); text-decoration: none;
+}
+.header__nav { display: none; gap: 28px; }
+.header__nav a { font-weight: 800; text-decoration: none; }
+.header__nav a:hover { text-decoration: underline; }
+
+/* Chamada principal */
+.hero { background: var(--sun); overflow: hidden; }
+.hero__grid { display: grid; gap: 32px; align-items: center; padding-block: 32px 48px; }
+.hero__text p { max-width: 34em; margin-block: 20px 30px; font-size: 1.25rem; }
+.dog { display: block; width: min(100%, 480px); margin-inline: auto; }
+.dog__tail { transform-origin: 296px 362px; animation: wag 0.5s ease-in-out infinite alternate; }
+@keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(12deg); } }
+
+/* Serviços */
+.services { display: grid; gap: 20px; margin-top: 40px; list-style: none; }
+.service {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  padding: 32px; border-radius: 32px; background: var(--aqua);
+}
+.service:nth-child(4n + 1) { background: var(--coral); }
+.service:nth-child(4n) { background: var(--sun); }
+.service h3 { font-size: 1.9rem; }
+.service p { max-width: 26em; }
+.service__link { margin-top: auto; padding-top: 14px; font-weight: 800; }
+.service__link:hover { text-decoration-thickness: 3px; }
+
+/* Sobre */
+.about { background: var(--ink); color: var(--white); }
+.about__grid, .contact__grid { display: grid; gap: 40px; }
+.about__grid > div > p { max-width: 34em; margin-top: 20px; }
+.highlights { display: grid; gap: 28px; }
+.highlights dt { color: var(--sun); font-size: 1.5rem; font-weight: 700; }
+.highlights dd { margin-top: 4px; }
+
+/* Contato */
+.contact { background: var(--aqua); }
+.contact__grid > div > p { max-width: 30em; margin-block: 18px 28px; }
+.contact__card { padding: 32px; border-radius: 32px; background: var(--white); font-style: normal; }
+.contact__card h3 { margin-bottom: 4px; font-size: 1.35rem; }
+.contact__card p + h3 { margin-top: 22px; }
+.contact__card a { font-weight: 800; }
+
+/* Rodapé */
+.footer { background: var(--sun); }
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 28px; }
+.footer nav { display: flex; gap: 24px; }
+
+@media (min-width: 700px) {
+  .header__nav { display: flex; }
+  .services { grid-template-columns: 1fr 1fr; }
+  .hero__grid { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+@media (min-width: 900px) {
+  .hero__grid { gap: 48px; padding-block: 40px 64px; }
+  .about__grid, .contact__grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact__grid { align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dog__tail { animation: none; }
+}
